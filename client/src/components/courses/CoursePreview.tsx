@@ -100,14 +100,16 @@ export default function CoursePreview({
                 fullWidth
                 loading={isLoading}
                 onClick={() =>
-                  addCartItemMutation({ courseId: courseDetails.id }).then(
-                    ({ data }) => {
-                      if (data?.success) {
-                        toast.success(data?.message);
-                        push("/cart");
-                      }
-                    },
-                  )
+                  isAuthorized
+                    ? addCartItemMutation({ courseId: courseDetails.id }).then(
+                        ({ data }) => {
+                          if (data?.success) {
+                            toast.success(data?.message);
+                            push("/cart");
+                          }
+                        },
+                      )
+                    : push("/auth")
                 }
               >
                 <ShoppingCart size={19} />
